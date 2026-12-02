@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema de ventas y servicios para una peluquería.">
+  <title>Salón Esencia | Caja</title>
+  <link rel="icon" href="img/logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <img class="brand-mark" src="img/logo.png" alt="Logo de Salón Esencia">
+    <div>
+      <p class="eyebrow">DISEÑO E IMPLEMENTACIÓN DE SITIOS WEB</p>
+      <h1>Salón Esencia</h1>
+      <p class="header-subtitle">Caja de servicios y productos</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel catalog-panel" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CATÁLOGO</p>
+          <h2 id="catalog-title">Elegí los servicios y productos</h2>
+        </div>
+        <span class="availability-note">Precios en pesos argentinos</span>
+      </div>
+      <div id="catalog" class="catalog-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="panel sale-panel" aria-labelledby="sale-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NUEVA OPERACIÓN</p>
+          <h2 id="sale-title">Datos de la venta</h2>
+        </div>
+        <span class="step-number">01</span>
+      </div>
+
+      <form id="sale-form" action="procesar_venta.php" method="post">
+        <div class="form-grid">
+          <label>
+            Nombre y apellido
+            <input name="cliente" type="text" autocomplete="name" maxlength="80" required>
+          </label>
+          <label>
+            Teléfono
+            <input name="telefono" type="tel" autocomplete="tel" maxlength="30" required>
+          </label>
+          <label>
+            Correo electrónico
+            <input name="email" type="email" autocomplete="email" maxlength="120" required>
+          </label>
+          <label>
+            Fecha del turno (si corresponde)
+            <input name="fecha_turno" type="date">
+          </label>
+          <label>
+            Medio de pago
+            <select name="medio_pago" required>
+              <option value="">Seleccionar</option>
+              <option value="efectivo">Efectivo</option>
+              <option value="debito">Tarjeta de débito</option>
+              <option value="credito">Tarjeta de crédito</option>
+              <option value="transferencia">Transferencia</option>
+            </select>
+          </label>
+          <label class="checkbox-label">
+            <input name="cliente_frecuente" type="checkbox" value="1">
+            Cliente frecuente
+          </label>
+        </div>
+
+        <div class="cart-heading">
+          <h3>Detalle de la operación</h3>
+          <button id="clear-cart" class="text-button" type="button">Vaciar</button>
+        </div>
+        <div id="cart" class="cart-list" aria-live="polite">
+          <p class="empty-cart">Todavía no agregaste servicios o productos.</p>
+        </div>
+
+        <div class="totals" aria-live="polite">
+          <p><span>Subtotal</span><strong id="subtotal">$0,00</strong></p>
+          <p><span>Descuentos <small id="discount-reasons">Sin descuentos</small></span><strong id="discount">−$0,00</strong></p>
+          <p><span>IVA (21%)</span><strong id="tax">$0,00</strong></p>
+          <p class="grand-total"><span>Total a pagar</span><strong id="total">$0,00</strong></p>
+        </div>
+
+        <input id="cart-data" name="carrito_json" type="hidden" value="[]">
+        <button class="submit-button" type="submit">Confirmar venta y generar ticket</button>
+        <p id="form-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Trabajo práctico integrador · 7.º 5.ª · EET N.º 1 Coronel Brandsen</p>
+    <p>Docente: Carabelli · Proyecto educativo de peluquería</p>
+  </footer>
+</body>
+</html>
