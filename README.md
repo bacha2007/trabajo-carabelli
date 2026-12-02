@@ -34,10 +34,5 @@ La pantalla calcula para dar una vista previa; PHP valida los campos, limita art
 
 El catálogo contempla servicios (corte, brushing, coloración y nutrición) y productos para venta (shampoo y máscara). Para adaptar el requisito de stock a la peluquería, el campo se presenta como unidades o turnos disponibles. Los formularios tienen validación de navegador y validación independiente en PHP. La interfaz actualiza el carrito y los importes sin recargar la página; la confirmación pasa por PHP.
 
-El código JavaScript usa variables `let` y constantes `const`, operadores aritméticos, relacionales y lógicos, condicionales, `switch`, un ciclo `for`, `forEach`, funciones, objetos y manipulación del DOM. El PHP usa variables, `echo` mediante la plantilla, condicionales, procesamiento y validación del formulario.
+El código JavaScript usa variables `let` y constantes `const`, operadores aritméticos, relacionales y lógicos, condicionales, `switch`, un ciclo `for`, `forEach`, funciones, objetos y manipulación del DOM. El PHP usa variables, `echo` mediante la plantilla, condicionales, procesamiento y validación 
 
-## Reflexión personal para completar
-
-- Lo que me resultó más difícil: __________________________________________
-- Lo que necesito reforzar: ______________________________________________
-- Horas dedicadas al trabajo: ____________________________________________
